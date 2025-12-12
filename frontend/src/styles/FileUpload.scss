@@ -1,0 +1,325 @@
+@use 'variables' as *;
+
+.file-upload-container {
+    @include glass-card;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 3rem;
+    max-width: 550px;
+    width: 90%;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+
+    /* Subtle gradient overlay */
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    >* {
+        z-index: 1;
+    }
+
+    h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 2rem;
+        text-align: center;
+    }
+
+    .back-btn {
+        position: absolute;
+        top: 1.5rem;
+        left: 1.5rem;
+        background: transparent;
+        border: none;
+        color: $text-dim;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        z-index: 10;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+
+        &:hover {
+            color: $primary-color;
+            background: rgba(99, 102, 241, 0.1);
+            transform: translateX(-2px);
+        }
+    }
+}
+
+.upload-area {
+    width: 100%;
+    margin-bottom: 2rem;
+
+    .upload-options {
+        display: flex;
+        gap: 1.5rem;
+        justify-content: center;
+        align-items: center;
+
+        @media (max-width: 600px) {
+            flex-direction: column;
+        }
+    }
+
+    .divider {
+        font-weight: 700;
+        color: $text-dim;
+        font-size: 0.9rem;
+    }
+
+    .limit-info {
+        text-align: center;
+        color: $text-dim;
+        font-size: 0.85rem;
+        margin-top: 1rem;
+        opacity: 0.7;
+    }
+}
+
+.custom-file-upload {
+    @include flex-center;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    padding: 3rem 2rem;
+    border: 2px dashed $border-color;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    @include transition-all;
+
+    &:hover {
+        border-color: $primary-color;
+        background: rgba(99, 102, 241, 0.05);
+        transform: translateY(-2px);
+    }
+
+    .icon {
+        font-size: 3rem;
+        color: $text-dim;
+        transition: color 0.3s;
+    }
+
+    &:hover .icon {
+        color: $primary-color;
+    }
+
+    .text {
+        font-size: 1.1rem;
+        font-weight: 500;
+        color: $text-light;
+    }
+
+    .subtext {
+        font-size: 0.875rem;
+        color: $text-dim;
+    }
+}
+
+.custom-file-upload.option {
+    @include flex-center;
+    flex-direction: column;
+    gap: 0.8rem;
+    flex: 1;
+    padding: 2rem 1.5rem;
+    border: 2px dashed $border-color;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.02);
+    cursor: pointer;
+    @include transition-all;
+    min-width: 140px;
+
+    &:hover {
+        border-color: $primary-color;
+        background: rgba(99, 102, 241, 0.05);
+        transform: translateY(-2px);
+    }
+
+    .icon {
+        font-size: 2.5rem;
+        color: $text-dim;
+        transition: color 0.3s;
+    }
+
+    &:hover .icon {
+        color: $primary-color;
+    }
+
+    .text {
+        font-size: 1rem;
+        font-weight: 500;
+        color: $text-light;
+    }
+}
+
+.submit-btn {
+    padding: 1rem 3rem;
+    border-radius: 99px; // Pill shape
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    @include transition-all;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+
+    &.default {
+        background: linear-gradient(135deg, $primary-color 0%, $primary-hover 100%);
+        color: white;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.4);
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    }
+
+    &.success {
+        background: linear-gradient(135deg, $success-color 0%, darken($success-color, 5%) 100%);
+        color: white;
+        cursor: default;
+
+        &:hover {
+            transform: none;
+        }
+    }
+}
+
+.file-info {
+    @include flex-center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    animation: fadeIn 0.5s ease;
+    margin-top: 1.5rem;
+
+    span {
+        color: $text-light;
+        font-weight: 500;
+    }
+}
+
+.remove-btn {
+    background: rgba(239, 68, 68, 0.1);
+    border: none;
+    color: $error-color;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    @include flex-center;
+    cursor: pointer;
+    @include transition-all;
+
+    &:hover {
+        background: rgba(239, 68, 68, 0.2);
+        transform: rotate(90deg);
+    }
+}
+
+.error-msg {
+    color: $error-color;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &::before {
+        content: '⚠';
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loading-screen {
+    @include flex-center;
+    flex-direction: column;
+    height: 300px;
+    width: 100%;
+    animation: fadeIn 0.5s ease;
+
+    .spinner {
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(255, 255, 255, 0.1);
+        border-top-color: $primary-color;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 1.5rem;
+    }
+
+    p {
+        color: $text-light;
+        font-size: 1.1rem;
+        font-weight: 500;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+}
+
+.blank-screen {
+    width: 100%;
+    min-height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $text-dim;
+    font-style: italic;
+    opacity: 0;
+    /* Truly blank as requested, or maybe imply it's there */
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}

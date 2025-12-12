@@ -1,0 +1,38 @@
+/* Variables */
+$primary-color: #6366f1;
+$primary-hover: #4f46e5;
+$success-color: #10b981;
+$error-color: #ef4444;
+$bg-dark: #0f172a;
+$card-bg: rgba(30, 41, 59, 0.15); // Much more transparent for stars
+$text-light: #f8fafc;
+$text-dim: #94a3b8;
+$border-color: rgba(148, 163, 184, 0.2);
+
+/* Mixins */
+@mixin glass-card {
+    background: $card-bg;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    border-radius: 16px;
+}
+
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin transition-all {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    background-color: $bg-dark;
+    color: $text-light;
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
