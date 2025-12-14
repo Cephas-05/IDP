@@ -1,6 +1,19 @@
 @use 'variables' as *;
 @use 'stars';
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden; // Prevent horizontal scroll
+}
+
 .app-container {
     width: 100%;
     min-height: 100vh;
@@ -9,4 +22,106 @@
     align-items: center;
     position: relative;
     z-index: 1; // Above stars
+    padding-top: 80px; // Space for navbar
+}
+
+.hero-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 40px;
+    gap: 60px;
+
+    .hero-text {
+        flex: 1;
+        color: #fff;
+        font-family: 'Inter', sans-serif;
+
+        h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+
+            button {
+                padding: 12px 24px;
+                border-radius: 24px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .start-now-btn {
+                background: #6366f1;
+                color: #fff;
+                border: none;
+
+                &:hover {
+                    background: #4f46e5;
+                    transform: translateY(-2px);
+                }
+            }
+
+            .contact-btn {
+                background: transparent;
+                color: #fff;
+                border: 1px solid rgba(255, 255, 255, 0.3);
+
+                &:hover {
+                    background: rgba(255, 255, 255, 0.1);
+                }
+            }
+        }
+    }
+
+    .hero-card {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        // Ensure the card doesn't stretch too wide
+        max-width: 500px;
+    }
+}
+
+@media (max-width: 968px) {
+    .hero-section {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 40px;
+        padding-bottom: 40px;
+
+        .hero-text {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            h1 {
+                font-size: 42px;
+            }
+
+            p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+        }
+    }
 }
