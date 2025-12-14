@@ -1,0 +1,76 @@
+@use 'variables' as *;
+
+.support-page-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 10; // Above stars
+
+    .support-content {
+        text-align: center;
+        width: 100%;
+        max-width: 800px;
+        color: #fff;
+        font-family: 'Inter', sans-serif;
+
+        h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto;
+
+            input {
+                width: 100%;
+                padding: 20px 60px 20px 30px;
+                border-radius: 30px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                background: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(10px);
+                color: #fff;
+                font-size: 18px;
+                outline: none;
+                transition: all 0.3s ease;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+
+                &::placeholder {
+                    color: rgba(255, 255, 255, 0.5);
+                }
+
+                &:focus {
+                    background: rgba(255, 255, 255, 0.1);
+                    border-color: $primary-color;
+                    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.2);
+                }
+            }
+
+            .search-btn {
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+                background: transparent;
+                border: none;
+                color: rgba(255, 255, 255, 0.7);
+                cursor: pointer;
+                transition: color 0.3s;
+
+                &:hover {
+                    color: #fff;
+                }
+            }
+        }
+    }
+}

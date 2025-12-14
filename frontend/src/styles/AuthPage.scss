@@ -1,0 +1,160 @@
+.auth-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    // Sliding Gradient for smooth animation
+    // Structure: White (0-33%) -> Black (33-66%) -> White (66-100%)
+    // Size: 300%
+    // Sign In: View 66% boundary (Black/White) -> Position 75%
+    // Sign Up: View 33% boundary (White/Black) -> Position 25%
+    background: linear-gradient(to bottom right, #fff 33.33%, #000 33.33%, #000 66.66%, #fff 66.66%);
+    background-size: 300% 300%;
+    background-position: 75% 75%; // Sign In State (Black TL / White BR)
+    transition: background-position 0.8s ease-in-out;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Inter', sans-serif;
+
+    &.signup-mode {
+        // Sign Up State (White TL / Black BR)
+        background-position: 25% 25%;
+    }
+
+    .back-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: transparent;
+        border: none;
+        color: #888;
+        font-size: 16px;
+        cursor: pointer;
+        z-index: 10;
+        transition: color 0.3s;
+
+        &:hover {
+            color: #555;
+        }
+    }
+
+
+
+    .form-container {
+        color: #333; // Default text color
+
+        h2 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .collapsible-input {
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
+            margin-bottom: 0;
+
+            &.expanded {
+                max-height: 100px; // Sufficient height for the input group
+                opacity: 1;
+                margin-bottom: 20px;
+            }
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+
+            label {
+                display: block;
+                margin-bottom: 8px;
+                font-size: 14px;
+                font-weight: 500;
+                color: #444;
+            }
+
+            input {
+                width: 100%;
+                padding: 12px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                font-size: 14px;
+                transition: border-color 0.3s;
+                box-sizing: border-box;
+
+                &:focus {
+                    outline: none;
+                    border-color: #000;
+                }
+            }
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            margin-top: 10px;
+
+            &:hover {
+                transform: translateY(-2px);
+                background: #333;
+            }
+        }
+
+        .toggle-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #666;
+
+            .toggle-link {
+                color: #000;
+                font-weight: 600;
+                cursor: pointer;
+                text-decoration: underline;
+
+                &:hover {
+                    color: #333;
+                }
+            }
+        }
+    }
+
+    // Adjust colors for Signup Mode (where the bottom-left is black)
+    // Wait, if we flip colors:
+    // Sign In: Top-Right Black, Bottom-Left White. Card is in center.
+    // Sign Up: Top-Right White, Bottom-Left Black.
+
+    // We need the card to look good on both.
+    // Let's make the card background white for consistency and readability.
+    .auth-content {
+        background: rgba(255, 255, 255, 0.3); // 70% transparent (30% opacity)
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        width: 400px;
+        max-width: 90%;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}

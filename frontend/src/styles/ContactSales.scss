@@ -1,0 +1,138 @@
+@use 'variables' as *;
+
+.contact-sales-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 10; // Above stars
+
+    .back-btn {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background: transparent;
+        border: none;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 16px;
+        cursor: pointer;
+        transition: color 0.3s;
+
+        &:hover {
+            color: #fff;
+        }
+    }
+
+    .contact-card {
+        @include glass-card;
+        padding: 40px;
+        width: 100%;
+        max-width: 600px;
+        color: #fff;
+        font-family: 'Inter', sans-serif;
+
+        h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            label {
+                font-size: 14px;
+                font-weight: 500;
+                color: rgba(255, 255, 255, 0.9);
+            }
+
+            input,
+            select {
+                padding: 12px;
+                border-radius: 8px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                background: rgba(0, 0, 0, 0.2);
+                color: #fff;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.3s;
+
+                &:focus {
+                    border-color: $primary-color;
+                }
+
+                &::placeholder {
+                    color: rgba(255, 255, 255, 0.4);
+                }
+            }
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            p {
+                margin-bottom: 10px;
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .row {
+            display: flex;
+            gap: 20px;
+
+            .input-group {
+                flex: 1;
+            }
+
+            @media (max-width: 600px) {
+                flex-direction: column;
+            }
+        }
+
+        .continue-btn {
+            margin-top: 10px;
+            padding: 14px;
+            background: $primary-color;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+
+            &:hover {
+                background: $primary-hover;
+                transform: translateY(-2px);
+            }
+        }
+    }
+}
