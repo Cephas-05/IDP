@@ -5,11 +5,11 @@
     width: 100vw;
     height: 100vh;
     // Sliding Gradient for smooth animation
-    // Structure: White (0-33%) -> Black (33-66%) -> White (66-100%)
+    // Structure: White (0-33%) -> Transparent (33-66%) -> White (66-100%)
     // Size: 300%
-    // Sign In: View 66% boundary (Black/White) -> Position 75%
-    // Sign Up: View 33% boundary (White/Black) -> Position 25%
-    background: linear-gradient(to bottom right, #fff 33.33%, #000 33.33%, #000 66.66%, #fff 66.66%);
+    // Sign In: View 66% boundary (Transparent/White) -> Position 75%
+    // Sign Up: View 33% boundary (White/Transparent) -> Position 25%
+    background: linear-gradient(to bottom right, #fff 33.33%, transparent 33.33%, transparent 66.66%, #fff 66.66%);
     background-size: 300% 300%;
     background-position: 75% 75%; // Sign In State (Black TL / White BR)
     transition: background-position 0.8s ease-in-out;

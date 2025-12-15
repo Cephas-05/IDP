@@ -44,7 +44,14 @@ function App() {
         </>
       )}
       {currentPage === 'auth' && (
-        <AuthPage onBack={navigateToHome} />
+        <>
+          <div className="bg-animation">
+            <div id="stars"></div>
+            <div id="stars2"></div>
+            <div id="stars3"></div>
+          </div>
+          <AuthPage onBack={navigateToHome} />
+        </>
       )}
       {currentPage === 'contact' && (
         <>
@@ -74,7 +81,6 @@ function App() {
             <div id="stars2"></div>
             <div id="stars3"></div>
           </div>
-          <Navbar onSignInClick={navigateToAuth} onContactClick={navigateToContact} onSupportClick={navigateToSupport} />
           <BookDemo onBack={navigateToHome} />
         </>
       )}
