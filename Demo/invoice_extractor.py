@@ -50,36 +50,70 @@ model = genai.GenerativeModel(model_name="gemini-flash-latest",
                               generation_config=generation_config,
                               safety_settings=safety_settings)
 
-def process_invoice(image_path):
-    print(f"\n--- Processing: {image_path} ---")
+import time
+
+# ... (imports remain the same)
+
+from google.api_core.exceptions import ResourceExhausted
+
+# ... (imports)
+
+def extract_invoice_data(image):
     try:
-        image = Image.open(image_path)
+        # Resize image to speed up processing (max 800x800)
+        image.thumbnail((800, 800))
         
         prompt = """
         You are an expert invoice extractor. 
-        Please analyze this invoice image and extract the following information in a structured JSON format:
-        - Invoice Number
-        - Date
-        - Vendor Name
-        - Total Amount
-        - Line Items (Description, Quantity, Price)
+        Please analyze this invoice image and extract ONLY the following specific details.
         
-        If any field is missing, use null.
+        Return a structured JSON object containing:
+        - "buyer_details" (Name, Address, Contact)
+        - "seller_details" (Name, Address, Contact)
+        - "invoice_date"
+        - "products" (List of items with Name and Cost)
+        - "total_cost"
+        
+        Do NOT extract other unnecessary text.
         Return ONLY the JSON.
         """
         
-        response = model.generate_content([prompt, image])
+        # Retry logic for rate limits
+        max_retries = 3
+        
+        for attempt in range(max_retries):
+            try:
+                response = model.generate_content([prompt, image])
+                break # Success
+            except ResourceExhausted as e:
+                # print(f"Rate limit hit (Attempt {attempt+1}/{max_retries}). Waiting 60 seconds...")
+                time.sleep(60)
+                if attempt == max_retries - 1:
+                    raise e
+            except Exception as e:
+                if "429" in str(e):
+                    # print(f"Rate limit hit (Attempt {attempt+1}/{max_retries}). Waiting 60 seconds...")
+                    time.sleep(60)
+                else:
+                    raise e
+
         try:
-            print(response.text)
             return response.text
         except ValueError:
-            print(f"No text returned. Finish Reason: {response.candidates[0].finish_reason}")
-            print(f"Safety Ratings: {response.prompt_feedback}")
             return None
         
     except Exception as e:
-        print(f"Error processing {image_path}: {e}")
         return None
+
+def process_invoice(image_path):
+    # print(f"\n--- Processing: {image_path} ---")
+    try:
+        image = Image.open(image_path)
+        result = extract_invoice_data(image)
+        if result:
+            print(result)
+    except Exception as e:
+        pass
 
 def main():
     invoice_dir = "invoices"
@@ -92,13 +126,15 @@ def main():
         image_files.extend(glob.glob(os.path.join(invoice_dir, ext)))
         
     if not image_files:
-        print(f"No images found in '{invoice_dir}' directory.")
+        # print(f"No images found in '{invoice_dir}' directory.")
         return
 
-    print(f"Found {len(image_files)} images.")
+    # print(f"Found {len(image_files)} images.")
     
-    for image_file in image_files:
+    for i, image_file in enumerate(image_files):
         process_invoice(image_file)
+        # Removed mandatory delay for maximum speed
+        # Note: This increases risk of hitting rate limits
 
 if __name__ == "__main__":
     main()
