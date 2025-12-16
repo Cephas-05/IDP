@@ -86,16 +86,18 @@ const FileUpload = () => {
                 body: formData,
             });
 
-            const data = await response.json();
-
-            if (data.status === 'ok') {
-                setIsLoading(false);
-                setInvoices(data.invoices);
-                setShowBlank(true);
-                setIsSubmitted(true);
-            } else {
-                throw new Error(data.message || 'Upload failed');
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({ detail: 'Upload failed' }));
+                throw new Error(errorData.detail || `Server error: ${response.status}`);
             }
+
+            // Backend returns List[InvoiceDTO] directly
+            const invoices = await response.json();
+
+            setIsLoading(false);
+            setInvoices(invoices);
+            setShowBlank(true);
+            setIsSubmitted(true);
         } catch (err) {
             console.error("Upload error:", err);
             setError('Upload failed: ' + err.message);
@@ -123,20 +125,28 @@ const FileUpload = () => {
                     {invoices && invoices.length > 0 ? (
                         <div className="invoices-container" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                             {invoices.map((invoice, idx) => (
-                                <div key={idx} className="invoice-display" style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '20px', borderRadius: '8px' }}>
-                                    <h3>Invoice Details ({invoice.filename})</h3>
-                                    <p><strong>Invoice #:</strong> {invoice.invoice_number}</p>
-                                    <p><strong>Date:</strong> {invoice.date}</p>
-                                    <p><strong>Vendor:</strong> {invoice.vendor}</p>
-                                    <h4>Items:</h4>
-                                    <ul>
-                                        {invoice.items.map((item, index) => (
-                                            <li key={index}>
-                                                {item.description} - Qty: {item.quantity} - ${item.price}
-                                            </li>
-                                        ))}
+                                <div key={idx} className="invoice-display" style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '20px', borderRadius: '8px', color: '#ffffff' }}>
+                                    <h3 style={{ color: '#ffffff', marginBottom: '1rem' }}>Invoice Details ({invoice.source_filename || 'uploaded file'})</h3>
+                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Invoice #:</strong> {invoice.invoice_number}</p>
+                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Date:</strong> {invoice.date}</p>
+                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Vendor:</strong> {invoice.vendor}</p>
+                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Currency:</strong> {invoice.currency}</p>
+                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Subtotal:</strong> {invoice.currency} {invoice.subtotal.toFixed(2)}</p>
+                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Tax:</strong> {invoice.currency} {invoice.tax.toFixed(2)}</p>
+                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Total:</strong> {invoice.currency} {invoice.total.toFixed(2)}</p>
+                                    <h4 style={{ color: '#ffffff', marginTop: '1rem', marginBottom: '0.5rem' }}>Line Items:</h4>
+                                    <ul style={{ color: '#e8e8e8' }}>
+                                        {invoice.items && invoice.items.length > 0 ? (
+                                            invoice.items.map((item, index) => (
+                                                <li key={index} style={{ marginBottom: '8px', color: '#e8e8e8' }}>
+                                                    <strong style={{ color: '#ffffff' }}>{item.description}</strong><br />
+                                                    Quantity: {item.quantity} × {invoice.currency} {item.unit_price.toFixed(2)} = {invoice.currency} {item.line_total.toFixed(2)}
+                                                </li>
+                                            ))
+                                        ) : (
+                                            <li style={{ color: '#e8e8e8' }}>No items found</li>
+                                        )}
                                     </ul>
-                                    <p><strong>Total:</strong> ${invoice.total}</p>
                                 </div>
                             ))}
                         </div>

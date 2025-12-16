@@ -302,8 +302,41 @@
     align-items: center;
     color: $text-dim;
     font-style: italic;
-    opacity: 0;
+    opacity: 1;
+    /* Fixed: was 0, making content invisible */
     /* Truly blank as requested, or maybe imply it's there */
+}
+
+.invoices-container {
+    .invoice-display {
+        color: #ffffff !important;
+
+        h3,
+        h4 {
+            color: #f0f0f0;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: #e8e8e8;
+            margin: 0.5rem 0;
+
+            strong {
+                color: #ffffff;
+                font-weight: 600;
+            }
+        }
+
+        ul {
+            li {
+                color: #e8e8e8;
+
+                strong {
+                    color: #ffffff;
+                }
+            }
+        }
+    }
 }
 
 @keyframes spin {
