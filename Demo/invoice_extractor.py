@@ -58,11 +58,8 @@ from google.api_core.exceptions import ResourceExhausted
 
 # ... (imports)
 
-def process_invoice(image_path):
-    # print(f"\n--- Processing: {image_path} ---")
-    start_time = time.time()
+def extract_invoice_data(image):
     try:
-        image = Image.open(image_path)
         # Resize image to speed up processing (max 800x800)
         image.thumbnail((800, 800))
         
@@ -100,22 +97,23 @@ def process_invoice(image_path):
                 else:
                     raise e
 
-        end_time = time.time()
-        duration = end_time - start_time
-        
         try:
-            print(response.text)
-            # print(f"\n[Time taken: {duration:.2f} seconds]")
             return response.text
         except ValueError:
-            # print(f"No text returned. Finish Reason: {response.candidates[0].finish_reason}")
-            # print(f"Safety Ratings: {response.prompt_feedback}")
-            # print(f"\n[Time taken: {duration:.2f} seconds]")
             return None
         
     except Exception as e:
-        # print(f"Error processing {image_path}: {e}")
         return None
+
+def process_invoice(image_path):
+    # print(f"\n--- Processing: {image_path} ---")
+    try:
+        image = Image.open(image_path)
+        result = extract_invoice_data(image)
+        if result:
+            print(result)
+    except Exception as e:
+        pass
 
 def main():
     invoice_dir = "invoices"
