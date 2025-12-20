@@ -112,3 +112,4 @@ The frontend receives clean `InvoiceDTO` objects:
 3. Replace mock function with real Gemini API call
 4. Test end-to-end pipeline
 
+

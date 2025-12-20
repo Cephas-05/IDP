@@ -10,8 +10,13 @@ import BookDemo from './components/BookDemo'
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
 
+  const [isResultShown, setIsResultShown] = useState(false);
+
   const navigateToAuth = () => setCurrentPage('auth');
-  const navigateToHome = () => setCurrentPage('home');
+  const navigateToHome = () => {
+    setCurrentPage('home');
+    setIsResultShown(false);
+  };
   const navigateToContact = () => setCurrentPage('contact');
   const navigateToSupport = () => setCurrentPage('support');
   const navigateToBookDemo = () => setCurrentPage('book-demo');
@@ -27,17 +32,19 @@ function App() {
           </div>
           <Navbar onSignInClick={navigateToAuth} onContactClick={navigateToContact} onSupportClick={navigateToSupport} />
           <div className="app-container">
-            <div className="hero-section">
-              <div className="hero-text">
-                <h1>Financial infrastructure to grow your revenue</h1>
-                <p>Join millions of companies of all sizes that use our software to accept payments, send payouts, and manage their businesses online.</p>
-                <div className="hero-buttons">
-                  <button className="start-now-btn" onClick={navigateToBookDemo}>Book a demo &rarr;</button>
-                  <button className="contact-btn" onClick={navigateToContact}>Contact sales</button>
+            <div className={`hero-section ${isResultShown ? 'on-results' : ''}`}>
+              {!isResultShown && (
+                <div className="hero-text">
+                  <h1>Financial infrastructure to grow your revenue</h1>
+                  <p>Join millions of companies of all sizes that use our software to accept payments, send payouts, and manage their businesses online.</p>
+                  <div className="hero-buttons">
+                    <button className="start-now-btn" onClick={navigateToBookDemo}>Book a demo &rarr;</button>
+                    <button className="contact-btn" onClick={navigateToContact}>Contact sales</button>
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="hero-card">
-                <FileUpload />
+                <FileUpload onResultShow={(show) => setIsResultShown(show)} />
               </div>
             </div>
           </div>

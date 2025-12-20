@@ -97,8 +97,20 @@ html {
         flex: 1;
         display: flex;
         justify-content: center;
-        // Ensure the card doesn't stretch too wide
         max-width: 500px;
+        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    &.on-results {
+        justify-content: center;
+        align-items: flex-start;
+        padding-top: 2rem;
+
+        .hero-card {
+            max-width: 1000px;
+            flex: none;
+            width: 100%;
+        }
     }
 }
 

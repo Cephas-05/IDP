@@ -1,7 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import '../styles/FileUpload.scss';
 
-const FileUpload = () => {
+const FileUpload = ({ onResultShow }) => {
     const [selectedIdentifier, setSelectedIdentifier] = useState(null);
     const [files, setFiles] = useState([]);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -10,6 +10,12 @@ const FileUpload = () => {
     const [showBlank, setShowBlank] = useState(false);
     const [invoices, setInvoices] = useState([]);
     const inputRef = useRef(null);
+
+    useEffect(() => {
+        if (onResultShow) {
+            onResultShow(showBlank);
+        }
+    }, [showBlank, onResultShow]);
 
     const handleFileChange = (e) => {
         const fileList = e.target.files;
@@ -81,7 +87,7 @@ const FileUpload = () => {
         }
 
         try {
-            const response = await fetch('http://localhost:8001/upload', {
+            const response = await fetch('http://localhost:8005/upload', {
                 method: 'POST',
                 body: formData,
             });
@@ -117,44 +123,103 @@ const FileUpload = () => {
 
     if (showBlank) {
         return (
-            <div className="file-upload-container">
+            <div className="file-upload-container wide">
                 <button className="back-btn" onClick={handleRemove}>
-                    ← Back
+                    ← Back to Upload
                 </button>
-                <div className="blank-screen" style={{ color: 'white', padding: '20px', maxHeight: '80vh', overflowY: 'auto' }}>
+                <div className="invoice-results">
                     {invoices && invoices.length > 0 ? (
-                        <div className="invoices-container" style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                        <div className="invoices-container">
                             {invoices.map((invoice, idx) => (
-                                <div key={idx} className="invoice-display" style={{ background: 'rgba(255, 255, 255, 0.1)', padding: '20px', borderRadius: '8px', color: '#ffffff' }}>
-                                    <h3 style={{ color: '#ffffff', marginBottom: '1rem' }}>Invoice Details ({invoice.source_filename || 'uploaded file'})</h3>
-                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Invoice #:</strong> {invoice.invoice_number}</p>
-                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Date:</strong> {invoice.date}</p>
-                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Vendor:</strong> {invoice.vendor}</p>
-                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Currency:</strong> {invoice.currency}</p>
-                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Subtotal:</strong> {invoice.currency} {invoice.subtotal.toFixed(2)}</p>
-                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Tax:</strong> {invoice.currency} {invoice.tax.toFixed(2)}</p>
-                                    <p style={{ color: '#e8e8e8', margin: '0.5rem 0' }}><strong style={{ color: '#ffffff' }}>Total:</strong> {invoice.currency} {invoice.total.toFixed(2)}</p>
-                                    <h4 style={{ color: '#ffffff', marginTop: '1rem', marginBottom: '0.5rem' }}>Line Items:</h4>
-                                    <ul style={{ color: '#e8e8e8' }}>
-                                        {invoice.items && invoice.items.length > 0 ? (
-                                            invoice.items.map((item, index) => (
-                                                <li key={index} style={{ marginBottom: '8px', color: '#e8e8e8' }}>
-                                                    <strong style={{ color: '#ffffff' }}>{item.description}</strong><br />
-                                                    Quantity: {item.quantity} × {invoice.currency} {item.unit_price.toFixed(2)} = {invoice.currency} {item.line_total.toFixed(2)}
-                                                </li>
-                                            ))
-                                        ) : (
-                                            <li style={{ color: '#e8e8e8' }}>No items found</li>
-                                        )}
-                                    </ul>
+                                <div key={idx} className="invoice-card">
+                                    <div className="invoice-header">
+                                        <div className="title-group">
+                                            <h2>Invoice Details</h2>
+                                            {invoice.source_filename && (
+                                                <span className="source-tag">📄 {invoice.source_filename}</span>
+                                            )}
+                                        </div>
+                                        <div className="date-badge">
+                                            <span>Date:</span> {invoice.invoice_date || 'N/A'}
+                                        </div>
+                                    </div>
+
+                                    <div className="party-details-grid">
+                                        {/* Seller Card */}
+                                        <div className="party-card seller">
+                                            <div className="card-icon">🏢</div>
+                                            <h3>Seller Information</h3>
+                                            <div className="details">
+                                                <p className="name">{invoice.seller?.name || 'N/A'}</p>
+                                                {invoice.seller?.address && <p className="address">{invoice.seller.address}</p>}
+                                                {invoice.seller?.contact && <p className="contact">📞 {invoice.seller.contact}</p>}
+                                            </div>
+                                        </div>
+
+                                        {/* Buyer Card */}
+                                        <div className="party-card buyer">
+                                            <div className="card-icon">👤</div>
+                                            <h3>Buyer Information</h3>
+                                            <div className="details">
+                                                <p className="name">{invoice.buyer?.name || 'N/A'}</p>
+                                                {invoice.buyer?.address && <p className="address">{invoice.buyer.address}</p>}
+                                                {invoice.buyer?.contact && <p className="contact">📧 {invoice.buyer.contact}</p>}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Products Section */}
+                                    < div className="products-section" >
+                                        <h3>📦 Products & Services</h3>
+                                        {
+                                            invoice.products && invoice.products.length > 0 ? (
+                                                <div className="table-responsive">
+                                                    <table className="modern-table">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>Description</th>
+                                                                <th className="text-right">Amount</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            {invoice.products.map((product, index) => (
+                                                                <tr key={index}>
+                                                                    <td className="product-name">{product.name}</td>
+                                                                    <td className="product-cost text-right">${Number(product.cost || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                                                                </tr>
+                                                            ))}
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            ) : (
+                                                <div className="empty-products">No line items found.</div>
+                                            )
+                                        }
+                                    </div>
+
+                                    {/* Summary Footer */}
+                                    <div className="result-footer">
+                                        <div className="total-display">
+                                            <span className="label">Total Amount Due</span>
+                                            <span className="amount">${Number(invoice.total_cost || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+                                        </div>
+                                    </div>
+
+                                    {/* Gemini Verification Tag (Subtle) */}
+                                    {invoice.PROCESSED_BY_GEMINI && (
+                                        <div className="verification-tag">
+                                            ✨ Verified by Gemini AI
+                                        </div>
+                                    )}
                                 </div>
                             ))}
                         </div>
                     ) : (
-                        <p>No invoice data received.</p>
-                    )}
-                </div>
-            </div>
+                        <div className="error-card">No data received. Please try again.</div>
+                    )
+                    }
+                </div >
+            </div >
         );
     }
 

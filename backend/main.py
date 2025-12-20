@@ -4,9 +4,9 @@ from typing import List
 import uvicorn
 
 from schemas import InvoiceDTO
-# from services.gemini_client import process_document_with_gemini  # Will use later
-from services.mock_data import get_mock_invoice_data  # Using mock for now
-from services.normalization import normalize_gemini_invoice
+from services.gemini_client import process_document_with_gemini  # Real Gemini integration
+# from services.mock_data import get_mock_invoice_data  # Mock data (disabled)
+from services.normalization import normalize_invoice_data
 
 app = FastAPI(title="Invoice Processing API")
 
@@ -59,12 +59,12 @@ async def upload_files(files: List[UploadFile] = File(...)):
             # Read file content
             file_content = await file.read()
             
-            # Step 1: Get mock data (replace with Gemini API later)
-            # raw_gemini_json = process_document_with_gemini(file_content, file.filename or "unknown")
-            raw_gemini_json = get_mock_invoice_data(file.filename or "unknown")
+            # Step 1: Process with Gemini API
+            raw_gemini_json = process_document_with_gemini(file_content, file.filename or "unknown")
+            # raw_gemini_json = get_mock_invoice_data(file.filename or "unknown")  # Mock (disabled)
             
             # Step 2: Normalize Gemini JSON to clean DTO
-            normalized_invoice = normalize_gemini_invoice(raw_gemini_json, filename=file.filename)
+            normalized_invoice = normalize_invoice_data(raw_gemini_json, filename=file.filename)
             
             invoices.append(normalized_invoice)
         
@@ -76,4 +76,4 @@ async def upload_files(files: List[UploadFile] = File(...)):
         raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8001)
+    uvicorn.run(app, host="0.0.0.0", port=8005)
