@@ -1,5 +1,7 @@
 @use 'variables' as *;
-@use 'stars';
+@use 'FileUpload';
+@use 'AuthPage';
+@use 'LandingPage';
 
 * {
     margin: 0;
@@ -40,13 +42,21 @@ html {
         font-family: 'Inter', sans-serif;
 
         h1 {
-            font-size: 64px;
+            font-size: 54px;
             font-weight: 800;
             line-height: 1.1;
             margin-bottom: 24px;
             background: linear-gradient(to right, #fff, #a5b4fc);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
+
+            .gradient-text {
+                background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
         }
 
         p {
@@ -56,41 +66,6 @@ html {
             margin-bottom: 40px;
             max-width: 500px;
         }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-
-            button {
-                padding: 12px 24px;
-                border-radius: 24px;
-                font-size: 16px;
-                font-weight: 600;
-                cursor: pointer;
-                transition: all 0.3s ease;
-            }
-
-            .start-now-btn {
-                background: #6366f1;
-                color: #fff;
-                border: none;
-
-                &:hover {
-                    background: #4f46e5;
-                    transform: translateY(-2px);
-                }
-            }
-
-            .contact-btn {
-                background: transparent;
-                color: #fff;
-                border: 1px solid rgba(255, 255, 255, 0.3);
-
-                &:hover {
-                    background: rgba(255, 255, 255, 0.1);
-                }
-            }
-        }
     }
 
     .hero-card {
@@ -98,7 +73,7 @@ html {
         display: flex;
         justify-content: center;
         max-width: 500px;
-        transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        // transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     &.on-results {

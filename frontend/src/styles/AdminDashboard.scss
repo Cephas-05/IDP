@@ -1,0 +1,188 @@
+.admin-console {
+    min-height: 100vh;
+    background: #020617;
+    padding: 60px 40px;
+    font-family: 'Inter', sans-serif;
+    color: white;
+
+    .console-header {
+        max-width: 1200px;
+        margin: 0 auto 60px;
+
+        .header-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+
+            .back-btn {
+                background: transparent;
+                border: none;
+                color: #64748b;
+                font-weight: 700;
+                cursor: pointer;
+                font-size: 14px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+
+                &:hover {
+                    color: white;
+                }
+            }
+
+            h1 {
+                font-size: 2rem;
+                font-weight: 900;
+                letter-spacing: -1px;
+
+                .dim {
+                    color: rgba(255, 255, 255, 0.2);
+                }
+            }
+
+            .export-link {
+                background: rgba(99, 102, 241, 0.1);
+                border: 1px solid rgba(99, 102, 241, 0.2);
+                color: #818cf8;
+                padding: 8px 16px;
+                border-radius: 4px;
+                font-size: 12px;
+                font-weight: 700;
+                cursor: pointer;
+                text-transform: uppercase;
+                letter-spacing: 0.5px;
+
+                &:hover {
+                    background: rgba(99, 102, 241, 0.2);
+                }
+            }
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 1rem;
+        }
+    }
+
+    .console-content {
+        max-width: 1200px;
+        margin: 0 auto;
+
+        .loading-state,
+        .empty-state {
+            text-align: center;
+            padding: 100px;
+            color: #64748b;
+            font-size: 1rem;
+        }
+
+        .user-vaults {
+            display: flex;
+            flex-direction: column;
+            gap: 48px;
+
+            .user-vault {
+                background: rgba(255, 255, 255, 0.01);
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 12px;
+                overflow: hidden;
+
+                .vault-header {
+                    background: rgba(255, 255, 255, 0.02);
+                    padding: 24px 32px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+                    .user-info {
+                        display: flex;
+                        align-items: center;
+                        gap: 12px;
+
+                        .user-dot {
+                            width: 8px;
+                            height: 8px;
+                            background: #6366f1;
+                            border-radius: 50%;
+                            box-shadow: 0 0 10px #6366f1;
+                        }
+
+                        h3 {
+                            font-size: 1.25rem;
+                            font-weight: 800;
+                            color: #a5b4fc;
+                        }
+                    }
+
+                    .vault-stats {
+                        display: flex;
+                        gap: 12px;
+
+                        .stat-pill {
+                            font-size: 11px;
+                            font-weight: 700;
+                            text-transform: uppercase;
+                            color: rgba(255, 255, 255, 0.4);
+                            background: rgba(255, 255, 255, 0.03);
+                            padding: 4px 10px;
+                            border-radius: 20px;
+                        }
+                    }
+                }
+
+                .vault-table-wrapper {
+                    padding: 16px 32px 32px;
+
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        text-align: left;
+
+                        th {
+                            padding: 16px 12px;
+                            font-size: 11px;
+                            text-transform: uppercase;
+                            color: #64748b;
+                            letter-spacing: 1px;
+                            font-weight: 700;
+                            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+                        }
+
+                        td {
+                            padding: 16px 12px;
+                            font-size: 14px;
+                            color: rgba(255, 255, 255, 0.7);
+                            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+
+                            &.filename {
+                                font-family: 'JetBrains Mono', monospace;
+                                font-size: 13px;
+                                color: rgba(255, 255, 255, 0.5);
+                            }
+
+                            &.amount {
+                                font-weight: 800;
+                                color: white;
+                            }
+
+                            .status-tag {
+                                background: rgba(16, 185, 129, 0.1);
+                                color: #10b981;
+                                padding: 2px 8px;
+                                border-radius: 4px;
+                                font-size: 11px;
+                                font-weight: 700;
+                                text-transform: uppercase;
+                            }
+                        }
+
+                        tr:hover {
+                            background: rgba(255, 255, 255, 0.01);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

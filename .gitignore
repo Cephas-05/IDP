@@ -44,3 +44,6 @@ backend/test.txt
 backend/test1.txt
 backend/test2.txt
 backend/test_upload.txt
+invoices.db
+backend/db_diag.py
+backend/force_admin.py

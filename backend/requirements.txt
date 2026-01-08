@@ -5,3 +5,10 @@ python-multipart
 google-generativeai
 python-dotenv
 Pillow
+passlib[bcrypt]
+python-jose[cryptography]
+fastapi-mail
+itsdangerous
+sqlmodel
+sqlalchemy
+bcrypt
