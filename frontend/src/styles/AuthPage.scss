@@ -1,160 +1,242 @@
+@use 'variables' as *;
+
 .auth-container {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
-    // Sliding Gradient for smooth animation
-    // Structure: White (0-33%) -> Transparent (33-66%) -> White (66-100%)
-    // Size: 300%
-    // Sign In: View 66% boundary (Transparent/White) -> Position 75%
-    // Sign Up: View 33% boundary (White/Transparent) -> Position 25%
-    background: linear-gradient(to bottom right, #fff 33.33%, transparent 33.33%, transparent 66.66%, #fff 66.66%);
-    background-size: 300% 300%;
-    background-position: 75% 75%; // Sign In State (Black TL / White BR)
-    transition: background-position 0.8s ease-in-out;
-    z-index: 2000;
     display: flex;
     justify-content: center;
     align-items: center;
+    z-index: 2000;
     font-family: 'Inter', sans-serif;
-
-    &.signup-mode {
-        // Sign Up State (White TL / Black BR)
-        background-position: 25% 25%;
-    }
+    color: $text-light;
+    padding: 20px;
+    background: #020617; // Solid background to prevent bleed-through
+    box-sizing: border-box;
 
     .back-btn {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        background: transparent;
-        border: none;
-        color: #888;
-        font-size: 16px;
+        position: fixed; // Fixed so it stays while scrolling if any
+        top: 30px;
+        left: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: $text-dim;
+        font-size: 0.9rem;
+        font-weight: 500;
         cursor: pointer;
+        padding: 0.6rem 1.2rem;
+        border-radius: 99px;
+        // transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         z-index: 10;
-        transition: color 0.3s;
+        backdrop-filter: blur(5px);
 
         &:hover {
-            color: #555;
+            color: $primary-color;
+            background: rgba(99, 102, 241, 0.1);
+            border-color: rgba(99, 102, 241, 0.3);
+            transform: translateX(-4px);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
         }
     }
 
+    .auth-content {
+        @include glass-card;
+        background: rgba(15, 23, 42, 0.6); // Darker base for better contrast with stars
+        padding: 3.5rem;
+        width: 100%;
+        max-width: 480px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        position: relative;
+        overflow: hidden;
+        // animation: authCardEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 
-
-    .form-container {
-        color: #333; // Default text color
-
-        h2 {
-            margin-bottom: 10px;
-            font-size: 28px;
-            font-weight: 700;
-            text-align: center;
+        &::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 70%);
+            pointer-events: none;
         }
 
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-            font-size: 14px;
-        }
+        .form-container {
+            position: relative;
+            z-index: 1;
 
-        .collapsible-input {
-            max-height: 0;
-            overflow: hidden;
-            opacity: 0;
-            transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
-            margin-bottom: 0;
-
-            &.expanded {
-                max-height: 100px; // Sufficient height for the input group
-                opacity: 1;
-                margin-bottom: 20px;
-            }
-        }
-
-        .input-group {
-            margin-bottom: 20px;
-
-            label {
-                display: block;
-                margin-bottom: 8px;
-                font-size: 14px;
-                font-weight: 500;
-                color: #444;
+            h2 {
+                font-size: 2.25rem;
+                font-weight: 800;
+                margin-bottom: 0.75rem;
+                text-align: center;
+                background: linear-gradient(135deg, #fff 0%, $primary-color 100%);
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                letter-spacing: -1px;
             }
 
-            input {
-                width: 100%;
-                padding: 12px;
-                border: 1px solid #ddd;
-                border-radius: 8px;
-                font-size: 14px;
-                transition: border-color 0.3s;
-                box-sizing: border-box;
+            .subtitle {
+                text-align: center;
+                color: $text-dim;
+                margin-bottom: 2.5rem;
+                font-size: 0.95rem;
+                font-weight: 400;
+                line-height: 1.5;
+            }
 
-                &:focus {
+            .auth-error-msg {
+                background: rgba($error-color, 0.1);
+                color: lighten($error-color, 10%);
+                padding: 1rem;
+                border-radius: 12px;
+                font-size: 0.85rem;
+                margin-bottom: 2rem;
+                text-align: center;
+                border: 1px solid rgba($error-color, 0.2);
+                // animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+            }
+
+            .auth-success-msg {
+                background: rgba($success-color, 0.1);
+                color: lighten($success-color, 10%);
+                padding: 1rem;
+                border-radius: 12px;
+                font-size: 0.85rem;
+                margin-bottom: 2rem;
+                text-align: center;
+                border: 1px solid rgba($success-color, 0.2);
+            }
+
+            .input-group {
+                margin-bottom: 1.5rem;
+
+                label {
+                    display: block;
+                    margin-bottom: 0.6rem;
+                    font-size: 0.85rem;
+                    font-weight: 600;
+                    color: $text-dim;
+                    text-transform: uppercase;
+                    letter-spacing: 1px;
+                }
+
+                input {
+                    width: 100%;
+                    padding: 0.9rem 1.25rem;
+                    background: rgba(255, 255, 255, 0.03);
+                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border-radius: 12px;
+                    font-size: 1rem;
+                    color: white;
+                    // transition: all 0.3s ease;
                     outline: none;
-                    border-color: #000;
+
+                    &:focus {
+                        border-color: $primary-color;
+                        background: rgba(99, 102, 241, 0.05);
+                        box-shadow: 0 0 20px rgba(99, 102, 241, 0.15);
+                    }
+
+                    &::placeholder {
+                        color: rgba(255, 255, 255, 0.2);
+                    }
                 }
             }
-        }
 
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: #000;
-            color: #fff;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, background 0.3s;
-            margin-top: 10px;
-
-            &:hover {
-                transform: translateY(-2px);
-                background: #333;
-            }
-        }
-
-        .toggle-text {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-            color: #666;
-
-            .toggle-link {
-                color: #000;
-                font-weight: 600;
+            .submit-btn {
+                width: 100%;
+                padding: 1.1rem;
+                background: linear-gradient(135deg, $primary-color 0%, $primary-hover 100%);
+                color: white;
+                border: none;
+                border-radius: 12px;
+                font-size: 1.1rem;
+                font-weight: 700;
                 cursor: pointer;
-                text-decoration: underline;
+                // transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                margin-top: 1rem;
+                box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
 
                 &:hover {
-                    color: #333;
+                    transform: translateY(-3px);
+                    box-shadow: 0 12px 25px rgba(99, 102, 241, 0.4);
+                    filter: brightness(1.1);
+                }
+
+                &:active {
+                    transform: translateY(-1px);
+                }
+
+                &:disabled {
+                    opacity: 0.5;
+                    cursor: not-allowed;
+                    transform: none !important;
+                    box-shadow: none !important;
+                }
+            }
+
+            .toggle-text {
+                text-align: center;
+                margin-top: 2rem;
+                font-size: 0.9rem;
+                color: $text-dim;
+
+                .toggle-link {
+                    color: $text-light;
+                    font-weight: 700;
+                    cursor: pointer;
+                    margin-left: 0.4rem;
+                    // transition: all 0.2s ease;
+                    text-decoration: none;
+                    border-bottom: 2px solid $primary-color;
+
+                    &:hover {
+                        color: $primary-color;
+                        background: rgba(99, 102, 241, 0.1);
+                        border-bottom-color: $primary-hover;
+                    }
                 }
             }
         }
     }
+}
 
-    // Adjust colors for Signup Mode (where the bottom-left is black)
-    // Wait, if we flip colors:
-    // Sign In: Top-Right Black, Bottom-Left White. Card is in center.
-    // Sign Up: Top-Right White, Bottom-Left Black.
+@keyframes authCardEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(20px);
+    }
 
-    // We need the card to look good on both.
-    // Let's make the card background white for consistency and readability.
-    .auth-content {
-        background: rgba(255, 255, 255, 0.3); // 70% transparent (30% opacity)
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        padding: 40px;
-        border-radius: 20px;
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
-        width: 400px;
-        max-width: 90%;
-        border: 1px solid rgba(255, 255, 255, 0.2);
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+@keyframes shake {
+
+    10%,
+    90% {
+        transform: translate3d(-1px, 0, 0);
+    }
+
+    20%,
+    80% {
+        transform: translate3d(2px, 0, 0);
+    }
+
+    30%,
+    50%,
+    70% {
+        transform: translate3d(-4px, 0, 0);
+    }
+
+    40%,
+    60% {
+        transform: translate3d(4px, 0, 0);
     }
 }

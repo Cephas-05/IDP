@@ -34,8 +34,8 @@ $stars-color: #c49952;
     width: 1px;
     height: 1px;
     background: transparent;
-    box-shadow: generate-box-shadow(700);
-    animation: animStar 50s linear infinite;
+    box-shadow: generate-box-shadow(150);
+    animation: animStar 60s linear infinite;
     border-radius: 50%; // Circular
 
     &:after {
@@ -45,7 +45,7 @@ $stars-color: #c49952;
         width: 1px;
         height: 1px;
         background: transparent;
-        box-shadow: generate-box-shadow(700);
+        box-shadow: generate-box-shadow(150);
         border-radius: 50%;
     }
 }
@@ -55,8 +55,8 @@ $stars-color: #c49952;
     width: 2.5px; // Slightly larger
     height: 2.5px;
     background: transparent;
-    box-shadow: generate-box-shadow(200);
-    animation: animStar 100s linear infinite, shine 4s ease-in-out infinite; // Shine effect
+    box-shadow: generate-box-shadow(50);
+    animation: animStar 120s linear infinite;
     border-radius: 50%;
 
     &:after {
@@ -66,7 +66,7 @@ $stars-color: #c49952;
         width: 2.5px;
         height: 2.5px;
         background: transparent;
-        box-shadow: generate-box-shadow(200);
+        box-shadow: generate-box-shadow(50);
         border-radius: 50%;
     }
 }
@@ -76,8 +76,8 @@ $stars-color: #c49952;
     width: 4px; // Larger
     height: 4px;
     background: transparent;
-    box-shadow: generate-box-shadow(100);
-    animation: animStar 150s linear infinite, shine 6s ease-in-out infinite alternate; // Shine effect
+    box-shadow: generate-box-shadow(25);
+    animation: animStar 180s linear infinite;
     border-radius: 50%;
 
     &:after {
@@ -87,7 +87,7 @@ $stars-color: #c49952;
         width: 4px;
         height: 4px;
         background: transparent;
-        box-shadow: generate-box-shadow(100);
+        box-shadow: generate-box-shadow(25);
         border-radius: 50%;
     }
 }

@@ -1,7 +1,9 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext';
 import '../styles/FileUpload.scss';
 
 const FileUpload = ({ onResultShow }) => {
+    const { user, token } = useAuth();
     const [selectedIdentifier, setSelectedIdentifier] = useState(null);
     const [files, setFiles] = useState([]);
     const [isSubmitted, setIsSubmitted] = useState(false);
@@ -9,6 +11,7 @@ const FileUpload = ({ onResultShow }) => {
     const [isLoading, setIsLoading] = useState(false);
     const [showBlank, setShowBlank] = useState(false);
     const [invoices, setInvoices] = useState([]);
+
     const inputRef = useRef(null);
 
     useEffect(() => {
@@ -18,47 +21,42 @@ const FileUpload = ({ onResultShow }) => {
     }, [showBlank, onResultShow]);
 
     const handleFileChange = (e) => {
+        if (!user) {
+            setError("Please sign in to upload and process documents.");
+            return;
+        }
+
         const fileList = e.target.files;
-        console.log("File selected:", fileList);
         if (!fileList || fileList.length === 0) return;
 
-        let totalSize = 0;
-        let folderName = '';
+        const newFiles = Array.from(fileList);
+        let currentTotalSize = 0;
+        newFiles.forEach(f => currentTotalSize += f.size);
 
-        if (fileList[0].webkitRelativePath) {
-            const parts = fileList[0].webkitRelativePath.split('/');
-            if (parts.length > 0) {
-                folderName = parts[0];
-            }
-        } else {
-            folderName = fileList[0].name;
-        }
+        const MAX_SIZE = 20 * 1024 * 1024;
 
-        for (let i = 0; i < fileList.length; i++) {
-            totalSize += fileList[i].size;
-        }
-        const MAX_SIZE = 5 * 1024 * 1024;
-
-        if (totalSize > MAX_SIZE) {
-            setError(`Total size (${(totalSize / 1024 / 1024).toFixed(2)} MB) exceeds 5MB limit.`);
+        if (currentTotalSize > MAX_SIZE) {
+            setError(`Total size (${(currentTotalSize / 1024 / 1024).toFixed(2)} MB) exceeds 20MB limit.`);
             if (inputRef.current) inputRef.current.value = '';
             e.target.value = '';
-            setSelectedIdentifier(null);
-            setFiles([]);
             return;
         }
 
         setError('');
 
-        setFiles(prevFiles => {
-            const newFiles = Array.from(fileList);
-            return [...(prevFiles || []), ...newFiles];
-        });
+        let folderName = '';
+        if (newFiles[0].webkitRelativePath) {
+            const parts = newFiles[0].webkitRelativePath.split('/');
+            if (parts.length > 0) folderName = parts[0];
+        } else {
+            folderName = newFiles[0].name;
+        }
 
+        setFiles(newFiles);
         setSelectedIdentifier(folderName || "Selected Items");
         setIsSubmitted(false);
 
-        // Reset input so the same file can be selected again if needed
+        // Reset input so the same file can be selected again
         e.target.value = '';
     };
 
@@ -73,8 +71,13 @@ const FileUpload = ({ onResultShow }) => {
     };
 
     const handleSubmit = async () => {
+        if (!user) {
+            setError("Access Denied. You must be signed in to perform this action.");
+            return;
+        }
+
         if (files.length === 0) {
-            setError("Please select a folder first.");
+            setError("Please select a folder or files first.");
             return;
         }
 
@@ -89,6 +92,9 @@ const FileUpload = ({ onResultShow }) => {
         try {
             const response = await fetch('http://localhost:8005/upload', {
                 method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                },
                 body: formData,
             });
 
@@ -97,11 +103,9 @@ const FileUpload = ({ onResultShow }) => {
                 throw new Error(errorData.detail || `Server error: ${response.status}`);
             }
 
-            // Backend returns List[InvoiceDTO] directly
-            const invoices = await response.json();
-
+            const data = await response.json();
             setIsLoading(false);
-            setInvoices(invoices);
+            setInvoices(data);
             setShowBlank(true);
             setIsSubmitted(true);
         } catch (err) {
@@ -208,7 +212,7 @@ const FileUpload = ({ onResultShow }) => {
                                     {/* Gemini Verification Tag (Subtle) */}
                                     {invoice.PROCESSED_BY_GEMINI && (
                                         <div className="verification-tag">
-                                            ✨ Verified by Gemini AI
+                                            Verified by Gemini AI
                                         </div>
                                     )}
                                 </div>
@@ -228,9 +232,19 @@ const FileUpload = ({ onResultShow }) => {
             <h2>Upload Data</h2>
 
             {isLoading ? (
-                <div className="loading-screen">
-                    <div className="spinner"></div>
-                    <p>Uploading your data...</p>
+                <div className="loading-screen institutional">
+                    <div className="intelligence-scanner">
+                        <div className="scanner-line"></div>
+                    </div>
+                    <div className="loading-stats">
+                        <p className="status-main">Intelligence Transformation Active</p>
+                        <p className="status-sub">Orchestrating parallel document analysis via Google Gemini 1.5 Pro...</p>
+                        <div className="metrics-strip">
+                            <span>Processing: {files.length} Unit(s)</span>
+                            <span className="separator">|</span>
+                            <span>Latency: Optimized</span>
+                        </div>
+                    </div>
                 </div>
             ) : (
                 <>
@@ -267,7 +281,7 @@ const FileUpload = ({ onResultShow }) => {
                                     style={{ display: 'none' }}
                                 />
                             </div>
-                            <p className="limit-info">Max size: 5MB</p>
+                            <p className="limit-info">Max size: 20MB</p>
                         </div>
                     )}
 
