@@ -6,14 +6,21 @@ class LineItem(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     name: str
     cost: float
+    tax_rate: float = Field(default=0.0)
+    tax_amount: float = Field(default=0.0)
     invoice_id: Optional[int] = Field(default=None, foreign_key="invoice.id")
     invoice: "Invoice" = Relationship(back_populates="products")
 
 class Invoice(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
     invoice_date: str
+    invoice_number: Optional[str] = None
     total_cost: float
     source_filename: Optional[str] = None
+    
+    # Internal Tracking (Required by existing DB schema)
+    validation_status: str = Field(default="Processed")
+    zoho_sync_status: str = Field(default="Not Required")
     
     # Flattened Buyer Details
     buyer_name: Optional[str] = "N/A"

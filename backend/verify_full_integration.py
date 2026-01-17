@@ -1,8 +1,9 @@
+import asyncio
 from services.gemini_client import process_document_with_gemini
 from services.normalization import normalize_invoice_data
 import os
 
-def test_full_integration():
+async def test_full_integration():
     print("Starting Full Integration Test...")
     
     # Path to the sample invoice created earlier
@@ -19,7 +20,7 @@ def test_full_integration():
         
         # 1. Process with Gemini
         print("Step 1: Processing with Gemini...")
-        raw_json = process_document_with_gemini(content, "sample_invoice.png")
+        raw_json = await process_document_with_gemini(content, "sample_invoice.png")
         print("Raw JSON response received.")
         
         # 2. Normalize
@@ -44,4 +45,4 @@ def test_full_integration():
         print(f"Integration Test Failed: {e}")
 
 if __name__ == "__main__":
-    test_full_integration()
+    asyncio.run(test_full_integration())

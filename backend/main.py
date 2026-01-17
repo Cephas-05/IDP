@@ -6,6 +6,7 @@ from typing import List, Optional
 import uvicorn
 import os
 from datetime import timedelta
+import traceback
 
 from schemas import InvoiceDTO
 from services.gemini_client import process_document_with_gemini  # Real Gemini integration
@@ -161,6 +162,7 @@ async def upload_invoices(
             with Session(engine) as session:
                 db_invoice = Invoice(
                     invoice_date=normalized_invoice.invoice_date,
+                    invoice_number=normalized_invoice.invoice_number,
                     total_cost=normalized_invoice.total_cost,
                     source_filename=normalized_invoice.source_filename,
                     buyer_name=normalized_invoice.buyer.name if normalized_invoice.buyer else "N/A",
@@ -180,6 +182,8 @@ async def upload_invoices(
                     db_item = LineItem(
                         name=item.name,
                         cost=item.cost,
+                        tax_rate=item.tax_rate,
+                        tax_amount=item.tax_amount,
                         invoice_id=db_invoice.id
                     )
                     session.add(db_item)
@@ -196,6 +200,7 @@ async def upload_invoices(
     except HTTPException:
         raise
     except Exception as e:
+        print(traceback.format_exc())
         raise HTTPException(status_code=500, detail=f"Processing error: {str(e)}")
 
 @app.get("/history", response_model=List[InvoiceDTO])

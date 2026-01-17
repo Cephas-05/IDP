@@ -52,6 +52,7 @@ async def process_document_with_gemini(file_content: bytes, filename: str) -> Di
         
         {
           "invoice_date": "YYYY-MM-DD",
+          "invoice_number": "string",
           "buyer_details": {
             "name": "string",
             "address": "string",
@@ -66,7 +67,9 @@ async def process_document_with_gemini(file_content: bytes, filename: str) -> Di
           "products": [
             {
               "name": "string",
-              "cost": number
+              "cost": number,
+              "tax_rate": number,
+              "tax_amount": number
             }
           ]
         }

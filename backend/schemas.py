@@ -12,9 +12,12 @@ class PartyDetailsDTO(BaseModel):
 class InvoiceLineItemDTO(BaseModel):
     name: str  # Changed from description
     cost: float # Changed from price
+    tax_rate: float = 0.0
+    tax_amount: float = 0.0
 
 class InvoiceDTO(BaseModel):
     invoice_date: str
+    invoice_number: Optional[str] = None
     buyer: Optional[PartyDetailsDTO] = None
     seller: Optional[PartyDetailsDTO] = None
     products: List[InvoiceLineItemDTO]
